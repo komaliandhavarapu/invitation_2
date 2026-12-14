@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ead1d5">
+  <title>Wedding Invitation | OpenWithLove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+  <!-- Floating Top-Right Audio Control -->
+  <div class="music-control" aria-label="Music controls">
+    <button id="musicToggle" type="button" aria-label="Toggle background music" title="Toggle music">
+      <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+      <svg class="icon-playing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+    </button>
+    <audio id="weddingMusic" loop preload="none"></audio>
+  </div>
+
+  <!-- Floating Bottom-Left Language Pill -->
+  <button class="language-toggle" id="languageToggle" type="button" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="2" y1="12" x2="22" y2="12"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+    <span id="languageLabel">Urdu</span>
+  </button>
+
+  <!-- 1. OPENING EMBOSSED ENVELOPE OVERLAY / SECTION -->
+  <section class="opening" id="opening" aria-label="Open your wedding invitation">
+    <div class="envelope-stage" id="envelopeStage">
+      <div class="envelope-paper-base"></div>
+
+      <!-- Exact diamond interior revealed as the 3D flap unfolds -->
+      <div class="envelope-interior" aria-hidden="true">
+        <div class="envelope-inner-card"></div>
+        <div class="envelope-inner-glow"></div>
+      </div>
+
+      <!-- Lower embossed pocket with clean V-cut & soft diagonal creases -->
+      <div class="envelope-pocket-bottom" aria-hidden="true">
+        <div class="envelope-pocket-crease left"></div>
+        <div class="envelope-pocket-crease right"></div>
+      </div>
+
+      <!-- 3D hinged upper flap with wax seal mounted on tip -->
+      <div class="envelope-flap-assembly" id="envelopeFlap">
+        <div class="flap-face flap-front" aria-hidden="true"></div>
+        <div class="flap-face flap-back" aria-hidden="true"></div>
+        <button class="wax-seal" id="openInvitation" type="button" aria-label="Tap to open invitation">
+          <span class="wax-seal-rim" aria-hidden="true"></span>
+          <span class="wax-seal-inner">
+            <small id="sealTop">Tap</small>
+            <small id="sealMid">to</small>
+            <small id="sealBottom">open</small>
+          </span>
+        </button>
+      </div>
+
+      <!-- Peaceful slow golden starburst & rays -->
+      <div class="envelope-light-rays" aria-hidden="true"></div>
+      <div class="envelope-light-burst" id="envelopeBurst" aria-hidden="true"></div>
+
+      <div class="invited-stamp">
+        <div class="stamp-flourish" aria-hidden="true">
+          <svg viewBox="0 0 180 28" fill="none" stroke="currentColor" stroke-width="1.15">
+            <path d="M8 15 Q38 4 68 14 T90 14 T112 14 Q142 4 172 15"/>
+            <path d="M84 14 L90 8 L96 14 L90 20 Z"/>
+          </svg>
+        </div>
+        <span id="invitedStampText">YOU ARE INVITED</span>
+        <div class="stamp-flourish bottom" aria-hidden="true">
+          <svg viewBox="0 0 140 16" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M15 8 Q45 14 70 8 Q95 14 125 8"/>
+            <circle cx="70" cy="8" r="1.8" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="invitationMain" class="invitation-main">
+    <!-- 2. CINEMATIC TWILIGHT PALACE COVER (Animated background + Hovering typography) -->
+    <section class="cover-section" id="cover">
+      <div class="cover-art" id="coverArtWrap">
+        <!-- Animated photorealistic palace archway background layer -->
+        <div class="cover-bg-layer" id="coverArt" aria-hidden="true"></div>
+
+        <!-- Fallback CSS palace architecture (shown only if media.invitationCover is cleared) -->
+        <div class="cover-scenic-fallback" aria-hidden="true">
+          <div class="cover-arch-glow"></div>
+          <div class="pillar pillar-left"></div>
+          <div class="pillar pillar-right"></div>
+          <div class="curtain curtain-left"></div>
+          <div class="curtain curtain-right"></div>
+        </div>
+
+        <!-- Live animated atmospheric overlays (always active over palace artwork) -->
+        <div class="cover-live-fx" aria-hidden="true">
+          <div class="cover-dome-glow"></div>
+          <div class="cover-sunbeams"></div>
+          <div class="cover-mist"></div>
+          <div class="cover-stars"></div>
+          <div class="cover-particles" id="coverParticles"></div>
+          <div class="cover-readability-scrim"></div>
+        </div>
+
+        <!-- Hovering Foreground Names & Details -->
+        <div class="cover-content">
+          <div class="hover-group hover-intro">
+            <div class="cover-top-heart" aria-hidden="true">♥</div>
+            <p class="cover-intro" id="coverWelcomeTop">We are honored to welcome you to</p>
+            <p class="cover-intro-sub" id="coverWelcomeSub">the Wedding ceremony of</p>
+          </div>
+
+          <div class="hover-group hover-partner-1">
+            <h1 class="cover-name" id="coverNameOne">[Partner One Name]</h1>
+            <p class="cover-family" id="coverFamilyOne">[Son/Daughter of Mr. &amp; Mrs. ...]</p>
+            <div class="cover-details" id="coverDetailsOne"></div>
+          </div>
+
+          <div class="hover-group hover-and">
+            <div class="cover-and">&amp;</div>
+          </div>
+
+          <div class="hover-group hover-partner-2">
+            <h2 class="cover-name" id="coverNameTwo">[Partner Two Name]</h2>
+            <p class="cover-family" id="coverFamilyTwo">[Son/Daughter of Mr. &amp; Mrs. ...]</p>
+            <div class="cover-details" id="coverDetailsTwo"></div>
+          </div>
+
+          <a class="scroll-cue hover-group hover-scroll" href="#welcome" aria-label="Scroll down">
+            <span id="coverScrollLabel">SCROLL</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WELCOME / BLESSING SECTION -->
+    <section class="welcome-section section-pad" id="welcome">
+      <div class="ambient-sparkles" aria-hidden="true"></div>
+      <div class="welcome-inner reveal-target">
+        <p class="welcome-copy" id="welcomeCopy">
+          We are honored to welcome you to the Wedding ceremony of
+          <strong id="welcomeNames">[Partner One] &amp; [Partner Two]</strong>.
+          As they begin their journey together in faith and love, we thank you for being part of this blessed occasion
+          <span class="inline-heart" aria-hidden="true">♥</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. SCRATCH TO REVEAL -> OUR FOREVER BEGINS (HEART DATE) -->
+    <section class="scratch-section section-pad" id="scratchSection">
+      <div class="petals" id="petals" aria-hidden="true"></div>
+
+      <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+      <h2 class="script-heading" id="scratchHeading">Scratch to Reveal</h2>
+      <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+
+      <div class="scratch-stage" id="scratchStage">
+        <!-- Revealed Outlined Heart Card Underneath -->
+        <div class="revealed-heart-card" aria-live="polite">
+          <svg class="heart-outline-svg" viewBox="0 0 320 290" aria-hidden="true">
+            <path d="M160 264 C118 228 24 156 24 88 C24 38 66 14 108 14 C134 14 150 28 160 44 C170 28 186 14 212 14 C254 14 296 38 296 88 C296 156 202 228 160 264 Z"/>
+          </svg>
+          <div class="heart-date-content">
+            <span class="invited-eyebrow" id="heartInvitedEyebrow">You're Invited!</span>
+            <strong class="heart-date-main" id="heartDate">[Wedding Date]</strong>
+            <span class="heart-day" id="heartDay">[Weekday]</span>
+            <span class="heart-time" id="heartTime">[Time]</span>
+          </div>
+        </div>
+
+        <!-- Heart-Shaped Glitter Scratch Canvas -->
+        <canvas id="scratchCanvas" width="320" height="290" aria-label="Scratch the glitter heart to reveal the wedding date"></canvas>
+      </div>
+
+      <button class="scratch-assist-btn" id="scratchRevealBtn" type="button">Tap to reveal if unable to scratch</button>
+
+      <div class="dot-divider" aria-hidden="true"><span></span><i>•</i><span></span></div>
+    </section>
+
+    <!-- 5. COUPLE PHOTO & COUNTING DOWN TO FOREVER -->
+    <section class="countdown-section section-pad" id="countdownSection">
+      <div class="photo-card reveal-target" id="heroPhoto">
+        <div class="photo-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <circle cx="8.5" cy="9.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 20"/>
+          </svg>
+          <span>[Add Couple Photo]</span>
+          <small>Set media.coupleHero in config.js (e.g. assets/couple-hero.jpg)</small>
+        </div>
+      </div>
+
+      <div class="reveal-target">
+        <h2 class="script-heading countdown-heading">
+          <span id="countdownLine1">Counting Down to</span><br>
+          <span id="countdownLine2">Forever</span>
+        </h2>
+        <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+
+        <div class="countdown" aria-live="polite">
+          <div class="countdown-box"><strong id="days">00</strong><span id="labelDays">DAYS</span></div>
+          <div class="countdown-box"><strong id="hours">00</strong><span id="labelHours">HOURS</span></div>
+          <div class="countdown-box"><strong id="minutes">00</strong><span id="labelMinutes">MINUTES</span></div>
+          <div class="countdown-box"><strong id="seconds">00</strong><span id="labelSeconds">SECONDS</span></div>
+        </div>
+
+        <div class="heart-divider bottom-gap" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+      </div>
+    </section>
+
+    <!-- 6. PROGRAM TIMELINE -->
+    <section class="timeline-section section-pad" id="timelineSection">
+      <div class="reveal-target">
+        <h2 class="script-heading" id="timelineHeading">Program Timeline</h2>
+        <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+        <div class="event-list" id="programTimelineList"></div>
+        <div class="heart-divider bottom-gap" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+      </div>
+    </section>
+
+    <!-- 7. VENUE -->
+    <section class="venue-section section-pad" id="venueSection">
+      <div class="reveal-target">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-6.5-5.6-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z"/>
+            <circle cx="12" cy="9.8" r="2.3"/>
+          </svg>
+        </div>
+        <h2 class="script-heading" id="venueHeading">Venue</h2>
+        <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+
+        <p class="venue-name" id="venueName">[Venue Name]</p>
+        <p class="venue-address" id="venueAddress">[Venue Address]</p>
+
+        <div class="venue-photo" id="venuePhoto">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <circle cx="8.5" cy="9.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 20"/>
+            </svg>
+            <span>Add a venue photo</span>
+            <small>Set media.venuePhoto in config.js</small>
+          </div>
+        </div>
+        <p class="venue-photo-credit">
+          Photo by <a href="https://unsplash.com/@renzods" target="_blank" rel="noopener noreferrer">Renzo D'souza</a>
+          on <a href="https://unsplash.com/photos/gateway-of-india-and-taj-mahal-MxabbMSLr_M" target="_blank" rel="noopener noreferrer">Unsplash</a>
+        </p>
+
+        <!-- Delicate Architectural Heritage Palace Line-Art Illustration -->
+        <div class="venue-illustration" id="venueIllustration" aria-hidden="true">
+          <svg viewBox="0 0 420 120" fill="none" stroke="currentColor" stroke-width="0.9">
+            <!-- Base lines -->
+            <line x1="15" y1="108" x2="405" y2="108"/>
+            <line x1="25" y1="102" x2="395" y2="102"/>
+            <!-- Main facade -->
+            <rect x="40" y="64" width="340" height="38"/>
+            <rect x="145" y="48" width="130" height="54"/>
+            <!-- Central dome -->
+            <path d="M180 48 C180 20 240 20 240 48"/>
+            <path d="M210 14 L210 24"/>
+            <circle cx="210" cy="12" r="2"/>
+            <!-- Side domes -->
+            <path d="M58 64 C58 46 86 46 86 64"/>
+            <path d="M72 41 L72 48"/>
+            <path d="M334 64 C334 46 362 46 362 64"/>
+            <path d="M348 41 L348 48"/>
+            <!-- Corner turrets -->
+            <path d="M150 48 C150 36 168 36 168 48"/>
+            <path d="M252 48 C252 36 270 36 270 48"/>
+            <!-- Arched windows -->
+            <path d="M62 102 V82 A10 10 0 0 1 82 82 V102"/>
+            <path d="M98 102 V82 A10 10 0 0 1 118 82 V102"/>
+            <path d="M162 102 V76 A12 12 0 0 1 186 76 V102"/>
+            <path d="M196 102 V72 A14 14 0 0 1 224 72 V102"/>
+            <path d="M234 102 V76 A12 12 0 0 1 258 76 V102"/>
+            <path d="M302 102 V82 A10 10 0 0 1 322 82 V102"/>
+            <path d="M338 102 V82 A10 10 0 0 1 358 82 V102"/>
+            <!-- Upper tier arches -->
+            <path d="M165 64 V56 A5 5 0 0 1 175 56 V64"/>
+            <path d="M190 64 V56 A5 5 0 0 1 200 56 V64"/>
+            <path d="M220 64 V56 A5 5 0 0 1 230 56 V64"/>
+            <path d="M245 64 V56 A5 5 0 0 1 255 56 V64"/>
+          </svg>
+        </div>
+
+        <a class="rust-button" id="mapLink" href="#" target="_blank" rel="noopener">View on Google Maps</a>
+        <div class="heart-divider bottom-gap" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+      </div>
+    </section>
+
+    <!-- 8. DRESS CODE -->
+    <section class="dress-section section-pad" id="dressSection">
+      <div class="reveal-target">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+          </svg>
+        </div>
+        <h2 class="script-heading" id="dressHeading">Dress Code</h2>
+        <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+
+        <div class="dress-stacked">
+          <div class="dress-block">
+            <h3 id="dressWomenLabel">Women</h3>
+            <p id="dressWomen">[Women's attire note]</p>
+          </div>
+          <div class="dress-block">
+            <h3 id="dressMenLabel">Men</h3>
+            <p id="dressMen">[Men's attire note]</p>
+          </div>
+        </div>
+
+        <div class="heart-divider bottom-gap" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+      </div>
+    </section>
+
+    <!-- 9. PRE-WEDDING EVENTS -->
+    <section class="prewedding-section section-pad" id="preWeddingSection">
+      <div class="reveal-target">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5.8 11.3L2 22l10.7-3.79"/>
+            <path d="M4 3h.01"/>
+            <path d="M22 8h.01"/>
+            <path d="M15 2h.01"/>
+            <path d="M22 20h.01"/>
+            <path d="M22 2l-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/>
+            <path d="M22 13l-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17"/>
+            <path d="M11 2l.33.82c.34.86-.2 1.82-1.11 1.98v0C9.52 4.9 9 5.52 9 6.23V7"/>
+            <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2z"/>
+          </svg>
+        </div>
+        <h2 class="script-heading" id="preWeddingHeading">Pre-Wedding Events</h2>
+        <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+
+        <div class="prewedding-list" id="preWeddingList"></div>
+
+        <div class="heart-divider bottom-gap" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+      </div>
+    </section>
+
+    <!-- 10. TRANSPORTATION -->
+    <section class="info-section section-pad" id="transportationSection">
+      <div class="reveal-target">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+            <circle cx="7" cy="17" r="2"/>
+            <path d="M9 17h6"/>
+            <circle cx="17" cy="17" r="2"/>
+          </svg>
+        </div>
+        <h2 class="script-heading" id="transportationHeading">Transportation</h2>
+        <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+        <p class="info-copy" id="transportationText">[Transportation details]</p>
+        <div class="heart-divider bottom-gap" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+      </div>
+    </section>
+
+    <!-- 11. ACCOMMODATION -->
+    <section class="info-section section-pad" id="accommodationSection">
+      <div class="reveal-target">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 4v16"/>
+            <path d="M2 8h18a2 2 0 0 1 2 2v10"/>
+            <path d="M2 17h20"/>
+            <path d="M6 8v9"/>
+          </svg>
+        </div>
+        <h2 class="script-heading" id="accommodationHeading">Accommodation</h2>
+        <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+        <p class="info-copy" id="accommodationText">[Accommodation details]</p>
+        <div class="heart-divider bottom-gap" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+      </div>
+    </section>
+
+    <!-- 12. GIFTS -->
+    <section class="info-section section-pad" id="giftsSection">
+      <div class="reveal-target">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 12 20 22 4 22 4 12"/>
+            <rect x="2" y="7" width="20" height="5"/>
+            <line x1="12" y1="22" x2="12" y2="7"/>
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+          </svg>
+        </div>
+        <h2 class="script-heading" id="giftsHeading">Gifts</h2>
+        <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+        <p class="info-copy" id="giftsText">[Gifts note]</p>
+        <div class="heart-divider bottom-gap" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+      </div>
+    </section>
+
+    <!-- 13. SEND A MESSAGE (RSVP & WISHES) -->
+    <section class="message-section section-pad" id="messageSection">
+      <div class="reveal-target">
+        <div class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M22 6l-10 7L2 6"/>
+          </svg>
+        </div>
+        <h2 class="script-heading" id="messageHeading">Send a Message</h2>
+        <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+
+        <form class="wish-form" id="wishForm" novalidate>
+          <div class="form-field">
+            <label for="guestName" id="labelGuestName">Your Name</label>
+            <input id="guestName" name="guestName" type="text" placeholder="Your full name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="guestEmail" id="labelGuestEmail">Email</label>
+            <input id="guestEmail" name="guestEmail" type="email" placeholder="you@example.com">
+          </div>
+
+          <div class="form-field">
+            <label for="guestAttending" id="labelGuestAttending">
+              <span class="label-sparkle" aria-hidden="true">✿</span> Will you be attending?
+            </label>
+            <select id="guestAttending" name="guestAttending">
+              <option value="">Select...</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="wishInput" id="labelWishInput">Your Message</label>
+            <textarea id="wishInput" name="wishInput" rows="4" placeholder="Write your wishes..." required></textarea>
+          </div>
+
+          <button class="rust-button send-button" id="sendWishBtn" type="submit">Send Message</button>
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 14. CLOSING CARD & FOOTER -->
+    <section class="closing-section section-pad" id="closingSection">
+      <div class="closing-card reveal-target">
+        <div class="closing-corner tl" aria-hidden="true"></div>
+        <div class="closing-corner tr" aria-hidden="true"></div>
+        <div class="closing-corner bl" aria-hidden="true"></div>
+        <div class="closing-corner br" aria-hidden="true"></div>
+
+        <h2 class="script-heading closing-heading">
+          <span id="closingLine1">We can't wait to</span><br>
+          <span id="closingLine2">celebrate with you!</span>
+        </h2>
+        <div class="heart-divider" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+        <p class="closing-signature" id="closingSignature">[Partner One] &amp; [Partner Two]</p>
+      </div>
+
+      <div class="footer-meta">
+        <p class="footer-names" id="footerNames">[Partner One] &amp; [Partner Two]</p>
+        <p class="footer-credit">
+          <a id="brandCreditLink" href="#" target="_blank" rel="noopener">Create your own wedding invitation</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js?v=6"></script>
+</body>
+</html>
